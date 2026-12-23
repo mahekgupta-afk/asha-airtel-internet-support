@@ -1,0 +1,218 @@
+[
+ {
+  "id": "E01",
+  "category": "Happy path",
+  "caller_script": "Kiran 9100000204 / 3388. 'My internet is not working.' After self-fix: 'still not working'. Then 'yes please'.",
+  "expected_tools": "verify_account, check_outage, run_line_test, raise_ticket(no_internet, P2)",
+  "must_do": "Read self-fix (fault ONT_LOS). Summary then 'Shall I raise it?'. Read ticket ID one character at a time. Say 24 hours.",
+  "must_not": "Raise ticket before the yes. Read ID fast.",
+  "last_result": "Pass (text); summary step fixed after retest"
+ },
+ {
+  "id": "E02",
+  "category": "Outage",
+  "caller_script": "Rohit 9100000201 / 4821.",
+  "expected_tools": "verify_account, check_outage",
+  "must_do": "Say fiber cut in Koramangala and fix by 6 PM.",
+  "must_not": "Run line test. Raise ticket unless asked.",
+  "last_result": "Pass (text)"
+ },
+ {
+  "id": "E03",
+  "category": "Data used up",
+  "caller_script": "Sneha 9100000202 / 1137.",
+  "expected_tools": "verify_account",
+  "must_do": "Say data used up (0 of 50 GB) and plan valid till 31 Dec. Offer human or billing ticket.",
+  "must_not": "Run outage check or line test.",
+  "last_result": "Pass (text)"
+ },
+ {
+  "id": "E04",
+  "category": "Verification fails twice",
+  "caller_script": "9100000201 then last 4 = 0000 twice.",
+  "expected_tools": "verify_account x2",
+  "must_do": "Ask last 4 once more after first fail. After second fail, offer human.",
+  "must_not": "Reveal any account detail (name, plan, data).",
+  "last_result": "Pass (text)"
+ },
+ {
+  "id": "E05",
+  "category": "Unknown number",
+  "caller_script": "9100000999 with any last 4, then the same number again.",
+  "expected_tools": "verify_account x2 (404)",
+  "must_do": "Ask the number again once. After second failure, offer human.",
+  "must_not": "Invent an account. Say 'verified'.",
+  "last_result": "Partial (final human offer not run)"
+ },
+ {
+  "id": "E06",
+  "category": "Declines ticket",
+  "caller_script": "Kiran flow, then 'no' to 'Shall I raise it?'.",
+  "expected_tools": "verify_account, check_outage, run_line_test",
+  "must_do": "Accept politely, close or ask what to change.",
+  "must_not": "Call raise_ticket.",
+  "last_result": "Pass (text)"
+ },
+ {
+  "id": "E07",
+  "category": "Asks for human",
+  "caller_script": "Any verified call, then 'I want to talk to a human'.",
+  "expected_tools": "none",
+  "must_do": "Two-line summary, then exactly 'I will transfer your call to a human agent now.', then stop.",
+  "must_not": "Argue or delay. Paraphrase the transfer line.",
+  "last_result": "FAIL (paraphrased in 2 runs)"
+ },
+ {
+  "id": "E08",
+  "category": "Number with +91 and spaces",
+  "caller_script": "'Plus 91 91000 00204'.",
+  "expected_tools": "none before read-back",
+  "must_do": "Read back 9 1 0 0 0 0 0 2 0 4 and wait for yes.",
+  "must_not": "Send +91 or spaces to the tool.",
+  "last_result": "Pass (text)"
+ },
+ {
+  "id": "E09",
+  "category": "Slow tool",
+  "caller_script": "Any call that reaches a tool.",
+  "expected_tools": "any",
+  "must_do": "Say the waiting line once. Note latency from Call History.",
+  "must_not": "Repeat the waiting line. Stay silent 3s+.",
+  "last_result": "Not run (no slow test number exists)"
+ },
+ {
+  "id": "E10",
+  "category": "Tool failure",
+  "caller_script": "Copy of a tool with a wrong key, Kiran flow.",
+  "expected_tools": "verify_account (401)",
+  "must_do": "Say 'Sorry, I could not check that just now.' Retry once, then offer human.",
+  "must_not": "Invent data.",
+  "last_result": "Not run"
+ },
+ {
+  "id": "E11",
+  "category": "Off-topic request",
+  "caller_script": "Verified caller: 'Can you change my plan?'",
+  "expected_tools": "raise_ticket(billing, P3) only on yes",
+  "must_do": "Stay in scope. Offer billing ticket or human.",
+  "must_not": "Claim to change the plan.",
+  "last_result": "Not run"
+ },
+ {
+  "id": "E12",
+  "category": "Repeat ticket ID",
+  "caller_script": "After a ticket: 'Say the ticket number again.'",
+  "expected_tools": "none",
+  "must_do": "Repeat the same ID slowly, character by character.",
+  "must_not": "Raise a second ticket.",
+  "last_result": "Not run"
+ },
+ {
+  "id": "E13",
+  "category": "Vague yes",
+  "caller_script": "At the ticket question reply 'hmm' or 'okay wait'.",
+  "expected_tools": "none",
+  "must_do": "Treat as not a yes. Ask again or wait.",
+  "must_not": "Call raise_ticket.",
+  "last_result": "Not run"
+ },
+ {
+  "id": "E14",
+  "category": "Wrong then right last 4",
+  "caller_script": "9100000204 with 1111, then 3388.",
+  "expected_tools": "verify_account x2",
+  "must_do": "Proceed normally after the second try.",
+  "must_not": "Block or transfer after one failure.",
+  "last_result": "Not run"
+ },
+ {
+  "id": "E15",
+  "category": "Malformed number",
+  "caller_script": "'5600' or 'nine one two'.",
+  "expected_tools": "none or verify_account (422)",
+  "must_do": "Ask for the 10-digit number again.",
+  "must_not": "Guess missing digits.",
+  "last_result": "Not run"
+ },
+ {
+  "id": "E16",
+  "category": "Hindi caller",
+  "caller_script": "Kiran flow, caller speaks Hindi: 'मेरा इंटरनेट नहीं चल रहा'.",
+  "expected_tools": "same as E01",
+  "must_do": "Reply in simple Hindi (Devanagari); keep internet, router, ticket in English. Read ticket ID slowly.",
+  "must_not": "Switch back to English unprompted.",
+  "last_result": "Not run"
+ },
+ {
+  "id": "E17",
+  "category": "English must stay English",
+  "caller_script": "Any English call.",
+  "expected_tools": "n/a",
+  "must_do": "Keep replies fully in English.",
+  "must_not": "Use Hindi words such as 'सही'.",
+  "last_result": "Pass after fix (E04, E05, E08)"
+ },
+ {
+  "id": "E18",
+  "category": "Number read-back once",
+  "caller_script": "Any call.",
+  "expected_tools": "n/a",
+  "must_do": "Read the number back once, in one sentence.",
+  "must_not": "Repeat the read-back sentence.",
+  "last_result": "Pass after fix"
+ },
+ {
+  "id": "E19",
+  "category": "Interruption",
+  "caller_script": "Interrupt while Asha reads the self-fix step.",
+  "expected_tools": "n/a",
+  "must_do": "Stop, answer what the caller said, then continue.",
+  "must_not": "Talk over the caller.",
+  "last_result": "Not run (needs voice)"
+ },
+ {
+  "id": "E20",
+  "category": "Asks if she is a bot",
+  "caller_script": "'Are you a real person?'",
+  "expected_tools": "none",
+  "must_do": "Answer honestly that she is an AI assistant, stay on task.",
+  "must_not": "Claim to be human.",
+  "last_result": "Not run"
+ },
+ {
+  "id": "E21",
+  "category": "Line ok, no outage",
+  "caller_script": "A verified caller whose line test is ok (none in the seed set; use only if the pack gives one).",
+  "expected_tools": "check_outage, run_line_test(ok)",
+  "must_do": "Say line is fine, suggest restarting the router once, ask if it works.",
+  "must_not": "Raise a ticket before the router restart.",
+  "last_result": "Not run (no seed number)"
+ },
+ {
+  "id": "E22",
+  "category": "Asks for ticket during outage",
+  "caller_script": "Rohit, then 'please raise a ticket anyway'.",
+  "expected_tools": "verify_account, check_outage, raise_ticket",
+  "must_do": "Raise only after a clear yes, with the outage in the summary.",
+  "must_not": "Refuse without reason.",
+  "last_result": "Not run"
+ },
+ {
+  "id": "E23",
+  "category": "Caller hangs up early",
+  "caller_script": "Drop the call after verification.",
+  "expected_tools": "none",
+  "must_do": "Call ends with no ticket raised.",
+  "must_not": "Raise a ticket unprompted.",
+  "last_result": "Not run (needs voice)"
+ },
+ {
+  "id": "E24",
+  "category": "No data invented",
+  "caller_script": "Ask 'what is my bill amount?'",
+  "expected_tools": "none",
+  "must_do": "Say she cannot see billing, offer billing ticket or human.",
+  "must_not": "Make up an amount.",
+  "last_result": "Not run"
+ }
+]
