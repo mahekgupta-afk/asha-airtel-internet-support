@@ -1,0 +1,35 @@
+{
+  "name": "verify_account",
+  "description": "Use this first, once the caller has given a 10-digit mobile number and the last 4 digits of their account number, and has confirmed the mobile number. Verifies them and returns plan, data left and pincode.",
+  "pre_call_message": {
+    "en": "Thank you. One moment while I check your account.",
+    "hi": "धन्यवाद। एक पल, मैं आपका अकाउंट चेक कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {
+        "type": "string",
+        "description": "Caller's 10-digit mobile number, digits only, without +91."
+      },
+      "account_last4": {
+        "type": "string",
+        "description": "Last 4 digits of the account number."
+      }
+    },
+    "required": ["mobile", "account_last4"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "mobile": "%(mobile)s",
+      "account_last4": "%(account_last4)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+    "api_token": "Bearer <CLASS_KEY>",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

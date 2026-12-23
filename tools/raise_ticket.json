@@ -1,0 +1,45 @@
+{
+  "name": "raise_ticket",
+  "description": "Call this only after you have read the ticket summary to a verified caller and they have said a clear yes. Use it when the problem is not solved after the checks, or the caller asks for a technician or a billing ticket. If the caller asks for a human, use the transfer tool instead.",
+  "pre_call_message": {
+    "en": "I am raising a ticket for our technical team now.",
+    "hi": "मैं अभी हमारी टेक्निकल टीम के लिए टिकट बना रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {
+        "type": "string",
+        "description": "Caller's verified 10-digit mobile number."
+      },
+      "issue": {
+        "type": "string",
+        "description": "Exactly one of: no_internet, slow_speed, no_signal, billing, other."
+      },
+      "priority": {
+        "type": "string",
+        "description": "P1, P2 or P3. Use recommended_priority from run_line_test if there is one, else P3."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two sentences in English: what the caller said and what was tried."
+      }
+    },
+    "required": ["mobile", "issue", "priority", "summary"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "mobile": "%(mobile)s",
+      "issue": "%(issue)s",
+      "priority": "%(priority)s",
+      "summary": "%(summary)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+    "api_token": "Bearer <CLASS_KEY>",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

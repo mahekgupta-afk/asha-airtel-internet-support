@@ -1,0 +1,30 @@
+{
+  "name": "check_outage",
+  "description": "Use this only after verify_account returned verified true and data_left_gb is above 0. Pass the pincode from that result.",
+  "pre_call_message": {
+    "en": "Let me check for any network issue in your area.",
+    "hi": "मैं आपके इलाके में नेटवर्क की दिक्कत चेक कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pincode": {
+        "type": "string",
+        "description": "6-digit pincode from verify_account."
+      }
+    },
+    "required": ["pincode"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "pincode": "%(pincode)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/outages",
+    "api_token": "Bearer <CLASS_KEY>",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

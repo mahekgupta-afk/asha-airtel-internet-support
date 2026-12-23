@@ -1,0 +1,30 @@
+{
+  "name": "run_line_test",
+  "description": "Use this only when the caller is verified, has data left, check_outage returned outage false, and the internet still does not work.",
+  "pre_call_message": {
+    "en": "I am running a quick test on your line. This takes a moment.",
+    "hi": "मैं आपकी लाइन का टेस्ट कर रही हूँ। इसमें एक पल लगेगा।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {
+        "type": "string",
+        "description": "Caller's verified 10-digit mobile number."
+      }
+    },
+    "required": ["mobile"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "mobile": "%(mobile)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/line-test",
+    "api_token": "Bearer <CLASS_KEY>",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}
